@@ -1,151 +1,149 @@
-<div align="center">
+<p align="center">
+  <a href="https://notareum.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/notareum/.github/main/assets/lockup_horizontal_dark.png" />
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/notareum/.github/main/assets/lockup_horizontal_light.png" />
+      <img src="https://raw.githubusercontent.com/notareum/.github/main/assets/lockup_horizontal_light.png" alt="Notareum" width="320" />
+    </picture>
+  </a>
+</p>
 
-# Notareum
+<h1 align="center">Notareum Website</h1>
 
-**The Trust Layer for Web3**
+<p align="center">
+  The source of <a href="https://notareum.com">notareum.com</a>, the public site of the Notareum Protocol:<br />
+  an open standard for sharing blockchain resources safely, on every chain.
+</p>
 
-Official marketing website for the Notareum protocol: an open standard for sharing blockchain resources safely with cryptographic verification across every chain.
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-14-black?logo=next.js" alt="Next.js 14" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3" />
+  <img src="https://img.shields.io/badge/output-static%20export-lightgrey" alt="Static export" />
+</p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-Private-red)]()
-
-[Live Site](https://notareum.com) · [Whitepaper](https://notareum.com/whitepaper/) · [Protocol](https://notareum.com/protocol/)
-
-</div>
+<p align="center">
+  <a href="https://notareum.com">Live site</a> ·
+  <a href="https://app.notareum.com">App</a> ·
+  <a href="https://docs.notareum.com">Docs</a> ·
+  <a href="https://notareum.com/whitepaper">Whitepaper</a> ·
+  <a href="https://github.com/notareum/protocol">Protocol spec</a>
+</p>
 
 ---
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Scripts](#scripts)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-- [License](#license)
-
 ## Overview
 
-This repository contains the source code for [notareum.com](https://notareum.com), the public-facing website for the Notareum protocol. The site communicates the protocol's architecture, developer SDK, ecosystem, tokenomics, use cases, and .nota file format to builders, partners, and the broader Web3 community.
+This is the marketing site for Notareum. It explains the protocol's architecture, the `.nota` file format, the developer SDKs, the ecosystem, the NOTA token, and the use cases, for builders, partners, and anyone new to the project.
 
-### Key Pages
+It is a Next.js App Router project built as a fully static export, so it can be hosted anywhere that serves files.
 
-| Route           | Description                                                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------------- |
-| `/`           | Landing page with hero, architecture, challenges, process, SDK, ecosystem, use cases, token, and CTA sections |
-| `/protocol`   | Protocol architecture deep-dive                                                                               |
-| `/developers` | Developer SDK documentation & resources                                                                       |
-| `/ecosystem`  | Ecosystem partners & integrations                                                                             |
-| `/token`      | NOTA token utility & distribution                                                                             |
-| `/whitepaper` | Whitepaper viewer                                                                                             |
-| `/about`      | About Notareum Labs                                                                                           |
+### Pages
 
-## Tech Stack
+| Route | Description |
+| --- | --- |
+| `/` | Landing page: hero, the problem and the solution, architecture, the `.nota` format, process, SDK, ecosystem, use cases, token |
+| `/protocol` | Protocol architecture in depth |
+| `/developers` | Developer SDKs and resources |
+| `/ecosystem` | Ecosystem partners and integrations |
+| `/token` | NOTA token utility and distribution |
+| `/whitepaper` | Whitepaper viewer and download |
+| `/about` | About Notareum Labs |
+| `/privacy`, `/privacy-policy` | Privacy policy |
+| `/terms` | Terms of service |
 
-| Technology               | Purpose                                     |
-| ------------------------ | ------------------------------------------- |
-| **Next.js 14**     | React framework (App Router, static export) |
-| **TypeScript 5**   | Type-safe development                       |
-| **Tailwind CSS 3** | Utility-first styling                       |
-| **next-themes**    | Dark / light mode support                   |
-| **Inter**          | Primary typeface via `next/font`          |
-| **ESLint**         | Code quality & consistency                  |
+## Tech stack
 
-## Project Structure
+| Technology | Purpose |
+| --- | --- |
+| **Next.js 14** | React framework (App Router, static export) |
+| **TypeScript 5** | Type safety |
+| **Tailwind CSS 3** | Styling |
+| **next-themes** | Dark and light mode |
+| **Inter** | Typeface, loaded with `next/font` |
+| **ESLint** | Linting |
+
+## Project structure
 
 ```
-├── .github/workflows/     # CI/CD pipeline (cPanel FTP deploy)
-├── docs/                  # Project documentation & goals
-├── public/                # Static assets, robots.txt, manifest
+├── .github/workflows/     Production deploy workflow
+├── docs/                  Project notes and goals
+├── public/                Static assets, robots.txt, web manifest, .htaccess
 ├── src/
-│   ├── app/               # Next.js App Router pages & layouts
-│   │   ├── layout.tsx     # Root layout (metadata, fonts, theme)
-│   │   ├── page.tsx       # Home page composition
-│   │   ├── globals.css    # Global styles & CSS custom properties
-│   │   ├── sitemap.ts     # Dynamic sitemap generation
-│   │   └── */page.tsx     # Route-specific pages
-│   └── components/        # Shared UI components
-├── tailwind.config.ts     # Theme tokens (brand, surface, accent)
-├── next.config.js         # Static export & image config
+│   ├── app/               App Router pages and layouts
+│   │   ├── layout.tsx     Root layout: metadata, fonts, theme
+│   │   ├── page.tsx       Home page composition
+│   │   ├── globals.css    Global styles and CSS custom properties
+│   │   ├── sitemap.ts     Sitemap generation
+│   │   └── */page.tsx     One directory per route
+│   └── components/        Page sections and shared UI
+├── tailwind.config.ts     Theme tokens
+├── next.config.js         Static export and image settings
 └── package.json
 ```
 
-## Getting Started
+## Getting started
 
-### Prerequisites
-
-- **Node.js** ≥ 18
-- **npm** ≥ 9
-
-### Installation
+Requires Node.js 18 or newer and npm 9 or newer.
 
 ```bash
-# Clone the repository
 git clone https://github.com/notareum/website.git
 cd website
-
-# Install dependencies
 npm install
 ```
-
-### Development
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site. Pages auto-refresh on save.
+Open [http://localhost:3000](http://localhost:3000). Pages refresh as you save.
 
 ## Scripts
 
-| Command           | Description                                     |
-| ----------------- | ----------------------------------------------- |
-| `npm run dev`   | Start the development server                    |
-| `npm run build` | Generate a production static export to `out/` |
-| `npm run start` | Serve the production build locally              |
-| `npm run lint`  | Run ESLint across the codebase                  |
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the static export into `out/` |
+| `npm run start` | Serve a production build locally |
+| `npm run lint` | Run ESLint |
 
 ## Deployment
 
-The site is built as a **static export** (`output: 'export'` in `next.config.js`), producing a fully static `out/` directory that can be uploaded to any hosting provider.
+`next.config.js` sets `output: 'export'`, so `npm run build` produces a self-contained `out/` directory. URLs end in a trailing slash, and images are served unoptimized because there is no image server at runtime.
 
-### Automated — GitHub Actions → cPanel FTP
+### Automated
 
-A workflow at `.github/workflows/deploy-prod.yml` automatically builds and deploys the site whenever code is pushed to the `prod/deploy` branch.
+A push to the `prod/deploy` branch runs [`.github/workflows/deploy-prod.yml`](.github/workflows/deploy-prod.yml), which builds the site and uploads `out/` to the host over FTP. The workflow can also be started by hand from the Actions tab.
 
-**Required GitHub Secrets:**
+Secrets it needs:
 
-| Secret           | Description                            |
-| ---------------- | -------------------------------------- |
-| `FTP_SERVER`   | FTP hostname for your deployer account |
-| `FTP_USERNAME` | FTP username                           |
-| `FTP_PASSWORD` | FTP password                           |
+| Secret | Description |
+| --- | --- |
+| `FTP_SERVER` | FTP hostname |
+| `FTP_USERNAME` | FTP username |
+| `FTP_PASSWORD` | FTP password |
 
-**Optional GitHub Variable:**
+Optional variable:
 
-| Variable           | Description                  | Default           |
-| ------------------ | ---------------------------- | ----------------- |
-| `FTP_SERVER_DIR` | Remote destination directory | `/public_html/` |
+| Variable | Description | Default |
+| --- | --- | --- |
+| `FTP_SERVER_DIR` | Remote directory to upload into | `/public_html/` |
 
 ### Manual
 
 ```bash
 npm run build
-# Upload the contents of out/ to your hosting provider
 ```
+
+Then upload the contents of `out/` to your host.
 
 ## Contributing
 
-1. Create a feature branch from `master`.
-2. Follow [Conventional Commits](https://www.conventionalcommits.org/) for all commit messages.
-3. Keep commits atomic — one logical change per commit.
-4. Run `npm run lint` before opening a pull request.
-5. Open a PR against `master` for review.
+1. Branch from `master`.
+2. Follow [Conventional Commits](https://www.conventionalcommits.org/), one logical change per commit.
+3. Run `npm run lint` before opening a pull request.
+4. Open the pull request against `master`. Production is released separately by updating `prod/deploy`.
 
 ## License
 
-This project is **private** and proprietary to Notareum Labs. All rights reserved.
+Copyright © Notareum Labs. All rights reserved. This repository does not carry an open-source license.
