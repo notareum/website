@@ -54,8 +54,8 @@ const keyFigures = [
 ];
 
 const citation = `Notareum Labs. "The Notareum Protocol: A Universal Transfer Interface
-for Verified Blockchain Resource Sharing." Working Paper v1.1,
-November 2026.`;
+for Verified Blockchain Resource Sharing." Working Paper v1.1.1,
+December 2026.`;
 
 export default function WhitepaperPage() {
   const [expanded, setExpanded] = useState<number | null>(null);
@@ -93,12 +93,12 @@ export default function WhitepaperPage() {
 
               <div className="flex-1">
                 <h2 className="font-bold text-xl mb-2" style={{ color: 'var(--text)' }}>
-                  Notareum Protocol Whitepaper v1.1
+                  Notareum Protocol Whitepaper v1.1.1
                 </h2>
                 <div className="flex flex-wrap gap-4 text-sm mb-6" style={{ color: 'var(--text-muted)' }}>
-                  <span>Version: 1.1</span>
+                  <span>Version: 1.1.1</span>
                   <span>&#183;</span>
-                  <span>November 2026</span>
+                  <span>December 2026</span>
                   <span>&#183;</span>
                   <span>Author: Notareum Labs</span>
                   <span>&#183;</span>
@@ -106,7 +106,7 @@ export default function WhitepaperPage() {
                 </div>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
-                    href="/whitepaper/notareum-whitepaper-v1.1.pdf"
+                    href="/whitepaper/notareum-whitepaper-v1.1.1.pdf"
                     className="btn-primary w-full sm:w-auto"
                   >
                     &#8595; Download PDF
